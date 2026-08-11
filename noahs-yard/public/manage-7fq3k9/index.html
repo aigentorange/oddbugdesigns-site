@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Noah's Yard — update the website</title>
+<style>
+  :root{
+    --ink:#1c1a17; --paper:#f6f1e7; --line:#d9cfbb;
+    --accent:#b6412f; --accent-ink:#fff; --soft:#6d665c; --ok:#2e7d4f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--paper); color:var(--ink);
+    line-height:1.5; padding:18px; max-width:640px; margin:0 auto;
+    -webkit-text-size-adjust:100%;
+  }
+  h1{font-size:1.5rem; margin:.2rem 0 .1rem}
+  .sub{color:var(--soft); margin:0 0 1.2rem; font-size:.95rem}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:16px; margin:0 0 16px; box-shadow:0 1px 0 rgba(0,0,0,.03);
+  }
+  .card h2{font-size:1.05rem; margin:0 0 .2rem}
+  .hint{color:var(--soft); font-size:.85rem; margin:0 0 .8rem}
+  label{display:block; font-weight:600; font-size:.9rem; margin:.7rem 0 .3rem}
+  input, textarea{
+    width:100%; font:inherit; padding:14px; border:1.5px solid var(--line);
+    border-radius:10px; background:#fdfbf6; color:var(--ink);
+  }
+  input:focus, textarea:focus{outline:none; border-color:var(--accent)}
+  textarea{min-height:96px; resize:vertical}
+  .big-input{font-size:1.15rem; letter-spacing:.03em; text-transform:uppercase}
+  .savebar{
+    position:sticky; bottom:0; background:linear-gradient(transparent, var(--paper) 22%);
+    padding:14px 0 4px; margin-top:6px;
+  }
+  button.save{
+    width:100%; font-size:1.15rem; font-weight:700; padding:18px;
+    background:var(--accent); color:var(--accent-ink); border:0; border-radius:12px;
+    cursor:pointer; touch-action:manipulation;
+  }
+  button.save:active{transform:translateY(1px)}
+  button.save:disabled{opacity:.6}
+  .row-links{display:flex; gap:14px; align-items:center; margin-top:12px; flex-wrap:wrap}
+  .row-links a{color:var(--accent); font-weight:600; text-decoration:none}
+  .msg{
+    margin-top:12px; padding:12px 14px; border-radius:10px; font-weight:600;
+    display:none;
+  }
+  .msg.ok{display:block; background:#e7f4ec; color:var(--ok); border:1px solid #b9e0c8}
+  .msg.err{display:block; background:#fbeae7; color:var(--accent); border:1px solid #f0c6bd}
+  .passcode-wrap{margin-bottom:16px}
+  .footnote{color:var(--soft); font-size:.8rem; text-align:center; margin:22px 0 8px}
+</style>
+</head>
+<body>
+
+  <h1>Update the website</h1>
+  <p class="sub">Change the words, tap <b>Save</b>, and it's live. That's it.</p>
+
+  <div class="card passcode-wrap">
+    <label for="passcode">Your passcode</label>
+    <p class="hint">The staff passcode. We'll remember it on this phone.</p>
+    <input id="passcode" type="password" autocomplete="current-password" placeholder="••••••••">
+  </div>
+
+  <div class="card">
+    <h2>The big sign out front</h2>
+    <p class="hint">Whatever you type shows up as the magnetic-letter sign. It's turned into CAPITALS automatically.</p>
+    <label for="sign">Sign text</label>
+    <input id="sign" class="big-input" type="text" placeholder="JAZZ MONDAYS CHESS ALWAYS">
+  </div>
+
+  <div class="card">
+    <h2>What's On — card 1</h2>
+    <label for="c0-label">Little label</label>
+    <input id="c0-label" type="text" placeholder="Every Monday">
+    <label for="c0-title">Heading</label>
+    <input id="c0-title" type="text" placeholder="Jazz Night">
+    <label for="c0-text">The words underneath</label>
+    <textarea id="c0-text" placeholder="Proper live jazz in the front room…"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>What's On — card 2</h2>
+    <label for="c1-label">Little label</label>
+    <input id="c1-label" type="text" placeholder="This week's kitchen">
+    <label for="c1-title">Heading</label>
+    <input id="c1-title" type="text" placeholder="Pop-Up Food">
+    <label for="c1-text">The words underneath</label>
+    <textarea id="c1-text" placeholder="A rotating cast of pop-up kitchens…"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>What's On — card 3</h2>
+    <label for="c2-label">Little label</label>
+    <input id="c2-label" type="text" placeholder="Deadly serious">
+    <label for="c2-title">Heading</label>
+    <input id="c2-title" type="text" placeholder="Chess Club">
+    <label for="c2-text">The words underneath</label>
+    <textarea id="c2-text" placeholder="We field an actual team in the West Wales Chess League…"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>The Sign Game phrase</h2>
+    <p class="hint">This week's phrase people rearrange into a funny reply. Turned into CAPITALS automatically.</p>
+    <label for="gamePhrase">Weekly phrase</label>
+    <input id="gamePhrase" class="big-input" type="text" placeholder="COUNCIL PROMISES ROADWORKS END SOON">
+  </div>
+
+  <div class="savebar">
+    <button class="save" id="saveBtn" onclick="save()">Save — make it live</button>
+    <div class="row-links">
+      <a href="/" target="_blank" rel="noopener">↗ View the site</a>
+      <span style="color:var(--soft);font-size:.85rem">opens in a new tab</span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <p class="footnote">Noah's Yard · staff only</p>
+
+<script>
+  var $ = function(id){ return document.getElementById(id); };
+  var PASS_KEY = 'noahsyard_pass';
+
+  // Remember the passcode on this phone so staff don't retype it.
+  var saved = null;
+  try { saved = localStorage.getItem(PASS_KEY); } catch(e){}
+  if (saved) $('passcode').value = saved;
+
+  // Load whatever is currently live into the boxes.
+  fetch('/api/content', { cache:'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(c){
+      if(!c) return;
+      $('sign').value = c.sign || '';
+      $('gamePhrase').value = c.gamePhrase || '';
+      (c.cards || []).forEach(function(card, i){
+        if(!card) return;
+        if($('c'+i+'-label')) $('c'+i+'-label').value = card.label || '';
+        if($('c'+i+'-title')) $('c'+i+'-title').value = card.title || '';
+        if($('c'+i+'-text'))  $('c'+i+'-text').value  = card.text  || '';
+      });
+    })
+    .catch(function(){ /* first-run / offline — leave placeholders */ });
+
+  function showMsg(text, ok){
+    var m = $('msg');
+    m.textContent = text;
+    m.className = 'msg ' + (ok ? 'ok' : 'err');
+  }
+
+  function collect(){
+    return {
+      sign: $('sign').value,
+      gamePhrase: $('gamePhrase').value,
+      cards: [0,1,2].map(function(i){
+        return {
+          label: $('c'+i+'-label').value,
+          title: $('c'+i+'-title').value,
+          text:  $('c'+i+'-text').value
+        };
+      })
+    };
+  }
+
+  function save(){
+    var pass = $('passcode').value.trim();
+    if(!pass){ showMsg('Pop your passcode in first.', false); $('passcode').focus(); return; }
+
+    var btn = $('saveBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+
+    fetch('/api/content', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json' },
+      body: JSON.stringify({ passcode: pass, content: collect() })
+    })
+    .then(function(r){ return r.json().then(function(d){ return { status:r.status, d:d }; }); })
+    .then(function(res){
+      if(res.d && res.d.ok){
+        try { localStorage.setItem(PASS_KEY, pass); } catch(e){}
+        showMsg('Saved! Refresh the site to see it. ✓', true);
+      } else {
+        showMsg((res.d && res.d.error) || 'Something went wrong.', false);
+      }
+    })
+    .catch(function(){
+      showMsg('Could not reach the site. Check your connection and try again.', false);
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = 'Save — make it live';
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Cloudflare Pages + Functions config for the Noah's Yard demo.
+# Lets you run the whole thing locally with:  npx wrangler pages dev public
+#
+# You do NOT strictly need this file to deploy from the dashboard — but it
+# makes local testing work, and documents the KV binding the site expects.
+
+name = "noahs-yard"
+pages_build_output_dir = "public"
+compatibility_date = "2024-11-01"
+
+# --- Storage (Cloudflare KV, free tier) ---------------------------------
+# The site reads/writes one key in this KV namespace. The binding NAME must
+# be exactly  CONTENT  — that's what functions/api/content.js looks for.
+#
+# For LOCAL testing wrangler creates a fake local KV automatically, so the
+# placeholder id below is fine as-is. For the REAL deploy you bind a real
+# KV namespace in the Pages dashboard (see README, Step 5) — the dashboard
+# binding wins, so you don't have to edit this file.
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "local-demo-placeholder"
+
+# --- Admin passcode -----------------------------------------------------
+# The demo falls back to the passcode "noahs-sign" if you set nothing.
+# For the real deploy, set ADMIN_PASSCODE as a Secret in the dashboard
+# (see README, Step 6) instead of putting it here.
+[vars]
+# ADMIN_PASSCODE = "change-me"   # leave commented for local demo
