@@ -18,7 +18,7 @@ compatibility_date = "2024-11-01"
 # binding wins, so you don't have to edit this file.
 [[kv_namespaces]]
 binding = "CONTENT"
-id = "local-demo-placeholder"
+id = "0414f2c65ed042fbbb03c81f40640210"
 
 # --- Admin passcode -----------------------------------------------------
 # The demo falls back to the passcode "noahs-sign" if you set nothing.

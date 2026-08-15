@@ -286,10 +286,10 @@ footer .hand{font-size:1.2rem}
   <div class="sg-grid">
     <div class="clip r1">
       <h3>Beat The Sign, Win The Sign</h3>
-      <p>Each week we put a phrase on the board — a headline, a quote, whatever's been annoying us. You rearrange its letters into the funniest reply you can manage.</p>
-      <p style="margin-top:.6rem">Rarer letters score more. Use <em>every</em> letter for the <b>FULL BOARD</b> bonus. Top scores go to the judges — and the funniest wins <b>a pint, and your words on the actual sign for a week.</b></p>
+      <p>Each month we put a phrase on the board — a headline, a quote, whatever's been annoying us. You rearrange its letters into the funniest reply you can manage.</p>
+      <p style="margin-top:.6rem">Rarer letters score more. Use <em>every</em> letter for the <b>FULL BOARD</b> bonus. Top scores go to the judges — and the funniest wins <b>a pint, and your words on the actual sign for a weekend.</b></p>
       <div style="margin-top:1rem" class="sg-phrase" id="sgPhraseShow"></div>
-      <p class="smallprint">One entry per human per week · closes Sunday midnight · judged on funniness by staff plus one guest judge (this week: the chess club captain) · 18+, there's a pint involved · winner's words go on the real sign, so keep it just about printable</p>
+      <p class="smallprint">One entry per human per month · closes end of the month · judged on funniness by staff plus one guest judge (this month: the chess club captain) · 18+, there's a pint involved · winner's words go on the real sign, so keep it just about printable</p>
     </div>
     <div class="sg-board">
       <div class="sg-label">Your reply — tap letters below to build it</div>
@@ -548,7 +548,7 @@ function sgSend(kind){
   return false;
 }
 window._signTest={compose:function(idxs){sgUsedIdx=idxs.slice();sgRender();},score:sgScore,text:sgText,letters:function(){return sgLetters}};
-document.getElementById('sgPhraseShow').textContent='This week: “'+SG_PHRASE+'”';
+document.getElementById('sgPhraseShow').textContent='This month: “'+SG_PHRASE+'”';
 sgRender();
 
 /* ================= CHESS: THE YARD BOT ================= */
@@ -772,7 +772,7 @@ newGame();
       sgLetters = SG_PHRASE.replace(/[^A-Z]/g,"").split("");
       sgUsedIdx = [];
       var show=document.getElementById('sgPhraseShow');
-      if(show) show.textContent='This week: “'+SG_PHRASE+'”';
+      if(show) show.textContent='This month: “'+SG_PHRASE+'”';
       sgRender();
     }
   }
