@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caredig — Better homes and services for our communities (demo)</title>
+<meta name="description" content="Bilingual demonstration website for Caredig housing association, Swansea. Not Caredig's website.">
+<style>
+  :root{
+    /* Palette approximated from memory of the Caredig rebrand — NOT captured
+       from the live site (see facts-notes.md §4). Swap here if needed. */
+    --plum:#582c5e;
+    --plum-deep:#3e1f43;
+    --plum-tint:#f3ecf4;
+    --coral:#e0574f;
+    --coral-dark:#b93f38;
+    --ink:#2a2028;
+    --muted:#6b5e6e;
+    --bg:#faf7f2;
+    --card:#ffffff;
+    --line:#e4dce6;
+    --focus:#1d70b8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+    overflow-wrap:break-word;
+  }
+  img{max-width:100%}
+  a{color:var(--plum)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--plum);padding:10px 16px;z-index:50}
+  .skip:focus{left:8px;top:8px}
+
+  /* Demo ribbon */
+  .ribbon{background:var(--plum-deep);color:#fff;font-size:.86rem;text-align:center;padding:7px 14px}
+  .ribbon strong{letter-spacing:.04em}
+
+  /* Header — deliberately NOT sticky */
+  header.site{background:var(--card);border-bottom:4px solid var(--plum)}
+  .head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+  .brand .logo{font-size:1.9rem;font-weight:800;color:var(--plum);letter-spacing:-.02em;line-height:1.1}
+  .brand .logo .dot{color:var(--coral)}
+  .brand .strap{font-size:.82rem;color:var(--muted)}
+  .lang-btn{
+    background:var(--plum);color:#fff;border:2px solid var(--plum);
+    border-radius:999px;padding:8px 20px;font-size:1rem;font-weight:600;cursor:pointer;
+  }
+  .lang-btn:hover{background:var(--plum-deep);border-color:var(--plum-deep)}
+  nav.main{border-top:1px solid var(--line)}
+  nav.main ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px;margin:0;padding:6px 0}
+  nav.main a{display:block;padding:9px 13px;text-decoration:none;font-weight:600;color:var(--ink);border-radius:8px;font-size:.98rem}
+  nav.main a:hover{background:var(--plum-tint);color:var(--plum-deep)}
+
+  /* Std 43 signpost bar */
+  .signpost{background:var(--plum-tint);border-bottom:1px solid var(--line);font-size:.95rem}
+  .signpost .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+  .signpost a{font-weight:700}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--plum) 0%,var(--plum-deep) 100%);color:#fff;padding:52px 0}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+  .hero h1{font-size:2.5rem;line-height:1.15;margin:0 0 14px}
+  .hero p{font-size:1.08rem;margin:0 0 22px;color:#f0e8f1}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 22px;font-size:1rem}
+  .btn-coral{background:var(--coral);color:#fff}
+  .btn-coral:hover{background:var(--coral-dark)}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Placeholder frames (no stock images) */
+  .ph{
+    border:2px dashed rgba(255,255,255,.6);border-radius:14px;min-height:230px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:18px;font-size:.9rem;color:#ecdfee;background:rgba(255,255,255,.06)
+  }
+  .ph-light{border-color:#c9b8cc;color:var(--muted);background:#f6f1f7;min-height:160px}
+
+  section{padding:46px 0}
+  h2{font-size:1.7rem;color:var(--plum-deep);margin:0 0 10px}
+  .lead{max-width:62ch;color:var(--muted);margin:0 0 26px}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(62,31,67,.06)}
+  .card h3{margin:0 0 8px;font-size:1.08rem;color:var(--plum-deep)}
+  .card p{margin:0 0 14px;font-size:.94rem;color:var(--muted);flex:1}
+  .card a.more{font-weight:700;text-decoration:none}
+  .card a.more:hover{text-decoration:underline}
+
+  .about{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:var(--plum-tint);border-radius:14px;padding:18px;text-align:center}
+  .stat .n{display:block;font-size:1.9rem;font-weight:800;color:var(--plum)}
+  .stat .l{font-size:.88rem;color:var(--ink)}
+
+  .care .cards{grid-template-columns:repeat(3,1fr)}
+  .news .cards{grid-template-columns:repeat(3,1fr)}
+  .news .connect{margin-top:20px;font-weight:600}
+
+  .involved{background:var(--plum);color:#fff}
+  .involved h2{color:#fff}
+  .involved p{color:#f0e8f1;max-width:62ch}
+
+  .contact .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:16px}
+  .contact .ooh{background:#fdf1ec;border:1px solid #f3d1c6;border-radius:14px;padding:16px 18px;font-weight:600}
+
+  /* Positive-only demo panel */
+  .demo-panel{background:var(--plum-tint);border:2px solid var(--plum);border-radius:16px;padding:26px 28px;margin:10px 0 0}
+  .demo-panel h2{margin-top:0}
+  .demo-panel ul{margin:0 0 16px;padding-left:22px}
+  .demo-panel li{margin:8px 0}
+  .demo-panel .made{font-size:.94rem;color:var(--muted);border-top:1px dashed var(--plum);padding-top:14px;margin:0}
+
+  footer.site{background:var(--plum-deep);color:#e7dbe9;font-size:.88rem;padding:30px 0}
+  footer.site p{margin:0 0 10px;max-width:80ch}
+
+  @media (max-width:991px){
+    .head-row{padding:10px 0}
+    .brand .logo{font-size:1.55rem}
+    .hero{padding:38px 0}
+    .hero .wrap{grid-template-columns:1fr;gap:22px}
+    .hero h1{font-size:2rem}
+    .cards{grid-template-columns:1fr 1fr}
+    .care .cards,.news .cards{grid-template-columns:1fr 1fr}
+    .about .wrap{grid-template-columns:1fr;gap:24px}
+    .contact .grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    section{padding:34px 0}
+    .hero h1{font-size:1.6rem}
+    .hero p{font-size:1rem}
+    .cards,.care .cards,.news .cards,.contact .grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    nav.main a{padding:8px 10px;font-size:.92rem}
+    .lang-btn{padding:7px 16px;font-size:.95rem}
+    .ph{min-height:170px}
+    .demo-panel{padding:20px 16px}
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-i18n="skip.main">Skip to main content</a>
+
+<div class="ribbon" role="note">
+  <span data-i18n="ribbon.text"><strong>Demonstration website</strong> — this is not Caredig's website. Built by Odd Bug Designs to show a fully bilingual service.</span>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="head-row">
+      <a class="brand" href="#top">
+        <span class="logo">caredig<span class="dot">.</span></span>
+        <span class="strap" data-i18n="header.strap">Housing association · Swansea and south west Wales</span>
+      </a>
+      <button id="langBtn" class="lang-btn" type="button" lang="cy" aria-label="Newid iaith y dudalen i'r Gymraeg">Cymraeg</button>
+    </div>
+  </div>
+  <nav class="main" aria-label="Main navigation" data-i18n-aria="nav.aria">
+    <div class="wrap">
+      <ul>
+        <li><a href="#top" data-i18n="nav.home">Home</a></li>
+        <li><a href="#care" data-i18n="nav.finding">Finding a home</a></li>
+        <li><a href="#help" data-i18n="nav.yourhome">Your home</a></li>
+        <li><a href="#help" data-i18n="nav.services">Services for you</a></li>
+        <li><a href="#about" data-i18n="nav.who">Who we are</a></li>
+        <li><a href="#news" data-i18n="nav.news">News</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact us</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- Standard 43: each language signposts the other -->
+<div class="signpost">
+  <div class="wrap">
+    <span id="signpost-cy" lang="cy">Mae'r dudalen hon ar gael yn Gymraeg. <a href="#top" onclick="setLang('cy');return false;">Gweld y dudalen yn Gymraeg</a></span>
+    <span id="signpost-en" lang="en-GB" hidden>This page is also available in English. <a href="#top" onclick="setLang('en');return false;">View this page in English</a></span>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 data-i18n="hero.h1">Creating better homes and services for our communities</h1>
+        <p data-i18n="hero.sub">Caredig housing association provides more than 2,900 affordable homes and support services across Swansea, Neath Port Talbot, Carmarthenshire, Ceredigion and Pembrokeshire.</p>
+        <div class="cta-row">
+          <a class="btn btn-coral" href="#help" data-i18n="hero.ctaPay">Pay your rent</a>
+          <a class="btn btn-ghost" href="#help" data-i18n="hero.ctaRepair">Report a repair</a>
+        </div>
+      </div>
+      <div class="ph" data-i18n="ph.hero">Image placeholder — Caredig homes and neighbourhoods</div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2 data-i18n="quick.h2">How can we help you today?</h2>
+      <div class="cards">
+        <div class="card">
+          <h3 data-i18n="quick.pay.h3">Pay your rent</h3>
+          <p data-i18n="quick.pay.p">Pay online at any time through the My Home 24/7 tenant portal, by Direct Debit, or with cash or card at our office.</p>
+          <a class="more" href="#contact" data-i18n="quick.pay.a">Ways to pay</a>
+        </div>
+        <div class="card">
+          <h3 data-i18n="quick.repair.h3">Report a repair</h3>
+          <p data-i18n="quick.repair.p">Report non-emergency repairs online 24 hours a day, or email us with your name, address, contact number and a description of the problem.</p>
+          <a class="more" href="#contact" data-i18n="quick.repair.a">Report online</a>
+        </div>
+        <div class="card">
+          <h3 data-i18n="quick.portal.h3">Self-service — My Home 24/7</h3>
+          <p data-i18n="quick.portal.p">Manage your tenancy online: pay your rent, report repairs, and see your repair history and account statements.</p>
+          <a class="more" href="#contact" data-i18n="quick.portal.a">Sign in to the portal</a>
+        </div>
+        <div class="card">
+          <h3 data-i18n="quick.find.h3">Find a home</h3>
+          <p data-i18n="quick.find.p">Homes to rent across Swansea, Neath and beyond — including extra-care apartments for people over 55.</p>
+          <a class="more" href="#care" data-i18n="quick.find.a">Start your search</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="about.h2">A kind landlord since 1975</h2>
+        <p class="lead" data-i18n="about.p">We are a registered social landlord, set up in Swansea in 1975. Our name means 'kind' — and kindness guides how we build homes, support tenants and serve our communities.</p>
+        <div class="ph ph-light" data-i18n="ph.about">Image placeholder — our team at 43 Walter Road</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="n">2,900+</span><span class="l" data-i18n="stat1.l">affordable homes</span></div>
+        <div class="stat"><span class="n">5</span><span class="l" data-i18n="stat2.l">extra-care schemes</span></div>
+        <div class="stat"><span class="n">700</span><span class="l" data-i18n="stat3.l">energy-efficient homes planned over 10 years</span></div>
+        <div class="stat"><span class="n">50</span><span class="l" data-i18n="stat4.l">years serving our communities</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="care" class="care">
+    <div class="wrap">
+      <h2 data-i18n="care.h2">Extra care — live well, age well, stay well</h2>
+      <p class="lead" data-i18n="care.p">Our extra-care schemes offer your own apartment and front door, with shared lounges, restaurants and hobby rooms — and care and support that adapt as your needs change.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ph ph-light" data-i18n="ph.care1">Image placeholder — Maes Mwldan apartments</div>
+          <h3 data-i18n="care1.h3">Maes Mwldan, Cardigan</h3>
+          <p data-i18n="care1.p">48 one and two-bedroom apartments, a short walk from Cardigan town centre.</p>
+        </div>
+        <div class="card">
+          <div class="ph ph-light" data-i18n="ph.care2">Image placeholder — Bro Preseli and its health centre</div>
+          <h3>Bro Preseli, Crymych</h3>
+          <p data-i18n="care2.p">40 apartments with a primary health centre, GP practice and day centre on site.</p>
+        </div>
+        <div class="card">
+          <div class="ph ph-light" data-i18n="ph.care3">Image placeholder — Tŷ Dyffryn gardens</div>
+          <h3 data-i18n="care3.h3">Tŷ Dyffryn, Ammanford</h3>
+          <p data-i18n="care3.p">50 apartments for single people and couples over 55.</p>
+        </div>
+      </div>
+      <p style="margin-top:18px"><a class="more" href="#contact" data-i18n="care.more">All five of our extra-care schemes</a></p>
+    </div>
+  </section>
+
+  <section id="news" class="news">
+    <div class="wrap">
+      <h2 data-i18n="news.h2">Latest news</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="ph ph-light" data-i18n="ph.news1">Image placeholder — Frederick Place opening</div>
+          <h3 data-i18n="news1.h3">New homes officially opened at Frederick Place, Llansamlet</h3>
+          <p data-i18n="news1.p">Fifteen new, energy-efficient homes welcome their first tenants — part of our programme of 700 affordable homes over ten years.</p>
+        </article>
+        <article class="card">
+          <div class="ph ph-light" data-i18n="ph.news2">Image placeholder — new homes in Swansea</div>
+          <h3 data-i18n="news2.h3">A further 12 affordable homes for Swansea</h3>
+          <p data-i18n="news2.p">Working with our partners to deliver much-needed affordable housing in the heart of the city.</p>
+        </article>
+        <article class="card">
+          <div class="ph ph-light" data-i18n="ph.news3">Image placeholder — out-of-hours call service</div>
+          <h3 data-i18n="news3.h3">A new partnership with Delta Wellbeing</h3>
+          <p data-i18n="news3.p">Our out-of-hours emergency calls are now handled with our partner service Delta Wellbeing, day and night.</p>
+        </article>
+      </div>
+      <p class="connect" data-i18n="news.connect">Read the latest edition of our newsletter, Caredig Connect.</p>
+    </div>
+  </section>
+
+  <section class="involved">
+    <div class="wrap">
+      <h2 data-i18n="involved.h2">Have your say</h2>
+      <p data-i18n="involved.p">Whether it's a compliment, a complaint or an idea for improvement, we want to hear from you — and you can help shape and review what we do.</p>
+      <a class="btn btn-coral" href="#contact" data-i18n="involved.a">Give feedback</a>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2 data-i18n="contact.h2">Contact us</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="contact.office.h3">Our office</h3>
+          <p data-i18n="contact.addr">43 Walter Road, Swansea SA1 5PN</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="contact.phone.h3">Phone</h3>
+          <p data-i18n="contact.phone.p">01792 460192 — Monday to Friday, 9am to 5pm.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="contact.email.h3">Email</h3>
+          <p>info@caredig.co.uk</p>
+        </div>
+      </div>
+      <p class="ooh" data-i18n="contact.ooh">Out-of-hours emergency? Calls are answered around the clock with our partner service Delta Wellbeing.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="demo-panel">
+        <h2 data-i18n="panel.h2">About this bilingual demonstration</h2>
+        <ul>
+          <li data-i18n="panel.item1">Everything in both languages from day one — every heading, button, link and label on this page has a Welsh and an English version.</li>
+          <li data-i18n="panel.item2">Meets Welsh Language Standards 40–44 for websites, with the interface itself — menus, buttons and messages — available in Welsh.</li>
+          <li data-i18n="panel.item3">Each language signposts the other, so no one misses the version that suits them best.</li>
+        </ul>
+        <p class="made" data-i18n="panel.made">How this Welsh was made: drafted with machine translation, checked with the Cysill grammar and spelling checker, and reviewed word by word by a named fluent reviewer — [reviewer name] — before publication.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p data-i18n="footer.legal">Caredig is the trading name of Family Housing Association (Wales) Ltd, a registered social landlord established in 1975.</p>
+    <p data-i18n="footer.demo">Demonstration page by Odd Bug Designs. Not Caredig's website; no personal data is collected.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* Bilingual engine — English lives in the HTML (no-JS fallback); Welsh in CY.
+   Runtime parity self-check console.errors any data-i18n key missing Welsh. */
+
+var TITLES = {
+  en: "Caredig — Better homes and services for our communities (demo)",
+  cy: "Caredig — Gwell cartrefi a gwasanaethau i'n cymunedau (demo)"
+};
+
+var CY = {
+  "skip.main": "Neidio i'r prif gynnwys",
+  "ribbon.text": "<strong>Gwefan arddangos</strong> — nid gwefan Caredig yw hon. Crëwyd gan Odd Bug Designs i ddangos gwasanaeth cwbl ddwyieithog.",
+  "header.strap": "Cymdeithas dai · Abertawe a de-orllewin Cymru",
+  "nav.aria": "Prif ddewislen",
+  "nav.home": "Hafan",
+  "nav.finding": "Dod o hyd i gartref",
+  "nav.yourhome": "Eich cartref",
+  "nav.services": "Gwasanaethau i chi",
+  "nav.who": "Pwy ydym ni",
+  "nav.news": "Newyddion",
+  "nav.contact": "Cysylltu â ni",
+  "hero.h1": "Creu gwell cartrefi a gwasanaethau i'n cymunedau",
+  "hero.sub": "Mae'r gymdeithas dai Caredig yn darparu mwy na 2,900 o gartrefi fforddiadwy a gwasanaethau cymorth ar draws Abertawe, Castell-nedd Port Talbot, Sir Gaerfyrddin, Ceredigion a Sir Benfro.",
+  "hero.ctaPay": "Talu eich rhent",
+  "hero.ctaRepair": "Rhoi gwybod am waith atgyweirio",
+  "ph.hero": "Lle delwedd — cartrefi a chymdogaethau Caredig",
+  "quick.h2": "Sut gallwn ni eich helpu chi heddiw?",
+  "quick.pay.h3": "Talu eich rhent",
+  "quick.pay.p": "Talwch ar-lein unrhyw bryd drwy'r porth tenantiaid My Home 24/7, drwy ddebyd uniongyrchol, neu ag arian parod neu gerdyn yn ein swyddfa.",
+  "quick.pay.a": "Ffyrdd o dalu",
+  "quick.repair.h3": "Rhoi gwybod am waith atgyweirio",
+  "quick.repair.p": "Rhowch wybod am waith atgyweirio nad yw'n argyfwng ar-lein 24 awr y dydd, neu e-bostiwch ni gyda'ch enw, eich cyfeiriad, eich rhif cyswllt a disgrifiad o'r broblem.",
+  "quick.repair.a": "Rhoi gwybod ar-lein",
+  "quick.portal.h3": "Hunanwasanaeth — My Home 24/7",
+  "quick.portal.p": "Rheolwch eich tenantiaeth ar-lein: talu eich rhent, rhoi gwybod am waith atgyweirio, a gweld hanes eich atgyweiriadau a datganiadau eich cyfrif.",
+  "quick.portal.a": "Mewngofnodi i'r porth",
+  "quick.find.h3": "Dod o hyd i gartref",
+  "quick.find.p": "Cartrefi i'w rhentu ar draws Abertawe, Castell-nedd a thu hwnt — gan gynnwys fflatiau gofal ychwanegol i bobl dros 55 oed.",
+  "quick.find.a": "Dechrau chwilio",
+  "about.h2": "Landlord caredig ers 1975",
+  "about.p": "Rydym yn landlord cymdeithasol cofrestredig a sefydlwyd yn Abertawe ym 1975. Ystyr ein henw yw 'caredig' — a charedigrwydd sy'n llywio sut rydym yn adeiladu cartrefi, yn cefnogi tenantiaid ac yn gwasanaethu ein cymunedau.",
+  "ph.about": "Lle delwedd — ein tîm yn 43 Walter Road",
+  "stat1.l": "o gartrefi fforddiadwy",
+  "stat2.l": "cynllun gofal ychwanegol",
+  "stat3.l": "o gartrefi ynni-effeithlon wedi'u cynllunio dros 10 mlynedd",
+  "stat4.l": "mlynedd yn gwasanaethu ein cymunedau",
+  "care.h2": "Gofal ychwanegol — byw'n dda, heneiddio'n dda, cadw'n iach",
+  "care.p": "Mae ein cynlluniau gofal ychwanegol yn cynnig eich fflat a'ch drws ffrynt eich hun, gyda lolfeydd, bwytai ac ystafelloedd hobïau a rennir — a gofal a chymorth sy'n addasu wrth i'ch anghenion newid.",
+  "ph.care1": "Lle delwedd — fflatiau Maes Mwldan",
+  "care1.h3": "Maes Mwldan, Aberteifi",
+  "care1.p": "48 o fflatiau un a dwy ystafell wely, o fewn pellter cerdded byr i ganol tref Aberteifi.",
+  "ph.care2": "Lle delwedd — Bro Preseli a'i chanolfan iechyd",
+  "care2.p": "40 o fflatiau gyda chanolfan iechyd, practis meddyg teulu a chanolfan ddydd ar y safle.",
+  "ph.care3": "Lle delwedd — gerddi Tŷ Dyffryn",
+  "care3.h3": "Tŷ Dyffryn, Rhydaman",
+  "care3.p": "50 o fflatiau i bobl sengl a chyplau dros 55 oed.",
+  "care.more": "Ein pum cynllun gofal ychwanegol i gyd",
+  "news.h2": "Y newyddion diweddaraf",
+  "ph.news1": "Lle delwedd — agoriad Frederick Place",
+  "news1.h3": "Agor cartrefi newydd yn swyddogol yn Frederick Place, Llansamlet",
+  "news1.p": "Mae pymtheg cartref newydd, ynni-effeithlon yn croesawu eu tenantiaid cyntaf — rhan o'n rhaglen o 700 o gartrefi fforddiadwy dros ddeng mlynedd.",
+  "ph.news2": "Lle delwedd — cartrefi newydd yn Abertawe",
+  "news2.h3": "12 cartref fforddiadwy arall i Abertawe",
+  "news2.p": "Gweithio gyda'n partneriaid i ddarparu tai fforddiadwy, mawr eu hangen, yng nghanol y ddinas.",
+  "ph.news3": "Lle delwedd — gwasanaeth galwadau y tu allan i oriau",
+  "news3.h3": "Partneriaeth newydd gyda'r gwasanaeth llesiant Delta Wellbeing",
+  "news3.p": "Mae ein galwadau argyfwng y tu allan i oriau swyddfa bellach yn cael eu trin gyda'n gwasanaeth partner, Delta Wellbeing, ddydd a nos.",
+  "news.connect": "Darllenwch rifyn diweddaraf ein cylchlythyr, Caredig Connect.",
+  "involved.h2": "Dweud eich dweud",
+  "involved.p": "Boed yn ganmoliaeth, yn gŵyn neu'n syniad ar gyfer gwella, rydym am glywed gennych — a gallwch helpu i lunio ac adolygu'r hyn a wnawn.",
+  "involved.a": "Rhoi adborth",
+  "contact.h2": "Cysylltwch â ni",
+  "contact.office.h3": "Ein swyddfa",
+  "contact.addr": "43 Walter Road, Abertawe SA1 5PN",
+  "contact.phone.h3": "Ffôn",
+  "contact.phone.p": "01792 460192 — dydd Llun i ddydd Gwener, 9am tan 5pm.",
+  "contact.email.h3": "E-bost",
+  "contact.ooh": "Argyfwng y tu allan i oriau swyddfa? Caiff galwadau eu hateb bob awr o'r dydd a'r nos gyda'n gwasanaeth partner, Delta Wellbeing.",
+  "panel.h2": "Ynglŷn â'r arddangosiad dwyieithog hwn",
+  "panel.item1": "Popeth yn y ddwy iaith o'r diwrnod cyntaf — mae fersiwn Gymraeg a fersiwn Saesneg i bob pennawd, botwm, dolen a label ar y dudalen hon.",
+  "panel.item2": "Yn bodloni Safonau'r Gymraeg 40–44 ar gyfer gwefannau, gyda'r rhyngwyneb ei hun — y dewislenni, y botymau a'r negeseuon — ar gael yn Gymraeg.",
+  "panel.item3": "Mae'r naill iaith yn cyfeirio at y llall, fel na fydd neb yn colli'r fersiwn sy'n gweddu orau iddynt.",
+  "panel.made": "Sut y crëwyd y Gymraeg hon: drafft drwy gyfieithu peirianyddol, gwiriad gan y gwiriwr sillafu a gramadeg Cysill, ac adolygiad gair wrth air gan adolygydd rhugl penodedig — [enw'r adolygydd] — cyn cyhoeddi.",
+  "footer.legal": "Caredig yw enw masnachu Family Housing Association (Wales) Ltd, landlord cymdeithasol cofrestredig a sefydlwyd ym 1975.",
+  "footer.demo": "Tudalen arddangos gan Odd Bug Designs. Nid gwefan Caredig yw hon; ni chesglir unrhyw ddata personol."
+};
+
+var EN = {};        // captured from the DOM at startup — keeps EN↔CY round-trip exact
+var EN_ARIA = {};
+var HTML_KEYS = { "ribbon.text": true };   // keys whose value carries inline markup
+var currentLang = "en";
+
+function collectNodes(){
+  return {
+    text: document.querySelectorAll("[data-i18n]"),
+    aria: document.querySelectorAll("[data-i18n-aria]")
+  };
+}
+
+function parityCheck(){
+  var nodes = collectNodes(), missing = 0, seen = {};
+  nodes.text.forEach(function(el){
+    var k = el.getAttribute("data-i18n"); seen[k] = true;
+    if (!(k in CY)) { console.error("[parity] Missing Welsh for key: " + k); missing++; }
+  });
+  nodes.aria.forEach(function(el){
+    var k = el.getAttribute("data-i18n-aria"); seen[k] = true;
+    if (!(k in CY)) { console.error("[parity] Missing Welsh for aria key: " + k); missing++; }
+  });
+  Object.keys(CY).forEach(function(k){
+    if (!seen[k]) { console.warn("[parity] Welsh key with no matching element: " + k); }
+  });
+  if (missing === 0) { console.log("[parity] OK — every visible key has a Welsh version."); }
+}
+
+function captureEnglish(){
+  var nodes = collectNodes();
+  nodes.text.forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    EN[k] = HTML_KEYS[k] ? el.innerHTML : el.textContent;
+  });
+  nodes.aria.forEach(function(el){
+    EN_ARIA[el.getAttribute("data-i18n-aria")] = el.getAttribute("aria-label");
+  });
+}
+
+function setLang(lang){
+  var dict = lang === "cy" ? CY : EN;
+  var nodes = collectNodes();
+  nodes.text.forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (!(k in dict)) return;
+    if (HTML_KEYS[k]) { el.innerHTML = dict[k]; } else { el.textContent = dict[k]; }
+  });
+  nodes.aria.forEach(function(el){
+    var k = el.getAttribute("data-i18n-aria");
+    el.setAttribute("aria-label", lang === "cy" ? CY[k] : EN_ARIA[k]);
+  });
+  document.documentElement.lang = lang === "cy" ? "cy" : "en-GB";
+  document.title = TITLES[lang];
+
+  var btn = document.getElementById("langBtn");
+  if (lang === "cy") {
+    btn.textContent = "English";
+    btn.setAttribute("lang", "en-GB");
+    btn.setAttribute("aria-label", "Switch this page to English");
+  } else {
+    btn.textContent = "Cymraeg";
+    btn.setAttribute("lang", "cy");
+    btn.setAttribute("aria-label", "Newid iaith y dudalen i'r Gymraeg");
+  }
+  document.getElementById("signpost-cy").hidden = (lang === "cy");
+  document.getElementById("signpost-en").hidden = (lang !== "cy");
+  currentLang = lang;
+  try { localStorage.setItem("caredig-demo-lang", lang); } catch (e) {}
+}
+
+document.getElementById("langBtn").addEventListener("click", function(){
+  setLang(currentLang === "cy" ? "en" : "cy");
+});
+
+captureEnglish();
+parityCheck();
+var saved = null;
+try { saved = localStorage.getItem("caredig-demo-lang"); } catch (e) {}
+if (saved === "cy") { setLang("cy"); }
+</script>
+</body>
+</html>
