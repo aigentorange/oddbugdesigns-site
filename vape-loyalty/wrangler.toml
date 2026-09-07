@@ -10,16 +10,18 @@ compatibility_date = "2024-11-01"
 
 # --- Storage (Cloudflare KV, free tier) ---------------------------------
 # Binding NAME must be exactly  LOYALTY  — that's what functions/api/*.js
-# looks for. For LOCAL testing wrangler makes a fake local KV, so the
-# placeholder id below is fine as-is. For the REAL deploy you bind a real
-# KV namespace in the Pages dashboard; the dashboard binding wins.
+# looks for; get it wrong and every API call returns "Storage isn't
+# connected yet". The id below is the real production namespace, created
+# 7 Sep 2026. A namespace id is not a secret, so committing it is fine.
+# For LOCAL testing wrangler makes a fake local KV and ignores this id.
 [[kv_namespaces]]
 binding = "LOYALTY"
-id = "0000000000000000000000000000f00d"
+id = "683f3d15d5094a29a739c9bf7c7cd9c2"
 
 # --- Staff passcode -----------------------------------------------------
-# Falls back to "counter-1234" if you set nothing, so the demo runs with
-# zero setup. For a real shop set STAFF_PASSCODE as a Secret in the
-# Pages dashboard instead of putting it here.
-[vars]
-# STAFF_PASSCODE = "change-me"   # leave commented for local demo
+# STAFF_PASSCODE is an encrypted Secret on the Pages project, set with
+#   npx wrangler pages secret put STAFF_PASSCODE
+# There is NO fallback in the code: if it isn't set, every staff action
+# returns 503 rather than opening the counter. Never put it in this file.
+# For local `wrangler pages dev`, put it in vape-loyalty/.dev.vars
+# (gitignored), e.g.  STAFF_PASSCODE="something-local"

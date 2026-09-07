@@ -63,7 +63,7 @@ vape-loyalty/
 │  ├─ index.html                 ← the customer's card (join + view)
 │  ├─ qr.js                      ← tiny QR encoder (no library, no CDN)
 │  ├─ manifest.json              ← lets them "Add to Home Screen"
-│  └─ staff-4m2xr7/
+│  └─ staff-fs8qcppv2w/
 │     └─ index.html              ← counter page: stamp, redeem, owner settings
 ├─ functions/
 │  └─ api/
@@ -139,9 +139,15 @@ npx wrangler pages dev public
 Then open:
 
 - **Customer card** — <http://localhost:8788/>
-- **Staff counter** — <http://localhost:8788/staff-4m2xr7/> (passcode `counter-1234`)
+- **Staff counter** — <http://localhost:8788/staff-fs8qcppv2w/>
 
-Wrangler creates a fake local KV automatically, so there's nothing to set up.
+Wrangler creates a fake local KV automatically. There is **no built-in passcode
+fallback** — if `STAFF_PASSCODE` isn't set, every staff action returns 503 and the
+counter stays locked. For local runs put one in `vape-loyalty/.dev.vars`:
+
+```
+STAFF_PASSCODE="something-local"
+```
 
 ---
 
@@ -151,8 +157,8 @@ Wrangler creates a fake local KV automatically, so there's nothing to set up.
 2. Create a **KV namespace** and bind it to the project under the name
    **`LOYALTY`** (exact name — that's what the code looks for).
 3. Set **`STAFF_PASSCODE`** as an encrypted Secret in the Pages dashboard.
-   Don't leave the `counter-1234` fallback in a live shop.
-4. Change the staff folder name from `staff-4m2xr7` to something else secret,
+   There is no fallback in the code, so until you set it the counter is locked.
+4. Change the staff folder name from `staff-fs8qcppv2w` to something else secret,
    and update the link you give the shop.
 
 ### Before it goes live

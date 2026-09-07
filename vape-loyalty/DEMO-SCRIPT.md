@@ -5,7 +5,7 @@ Two phones, or two browser windows. Takes about three minutes.
 ## Before you start
 
 - Customer card open on one screen: `/`
-- Staff counter open on the other: `/staff-4m2xr7/` (passcode `counter-1234`)
+- Staff counter open on the other: `/staff-fs8qcppv2w/` (passcode: the `STAFF_PASSCODE` secret set on the Pages project)
 - If you've demoed before, hit **Use a different card** on the customer screen
   so you start clean.
 

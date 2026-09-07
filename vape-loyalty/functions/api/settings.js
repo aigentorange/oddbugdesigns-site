@@ -24,7 +24,11 @@ export async function onRequestPost(context) {
     return json({ ok: false, error: "Could not read the form." }, 400);
   }
 
-  if (str(body && body.passcode, "") !== staffPasscode(env)) {
+  const expectedPasscode = staffPasscode(env);
+  if (!expectedPasscode) {
+    return json({ ok: false, error: "The staff passcode isn't set up on this deployment yet." }, 503);
+  }
+  if (str(body && body.passcode, "") !== expectedPasscode) {
     return json({ ok: false, error: "That staff passcode isn't right." }, 401);
   }
 

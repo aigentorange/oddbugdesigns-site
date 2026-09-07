@@ -153,9 +153,12 @@ export function clampInt(value, min, max, fallback) {
 }
 
 export function staffPasscode(env) {
-  // Set STAFF_PASSCODE as a Secret in the Pages dashboard for the real
-  // deploy. The fallback exists so the demo runs with zero setup.
-  return env.STAFF_PASSCODE || "counter-1234";
+  // STAFF_PASSCODE must be set as an encrypted Secret on the Pages project
+  // (`npx wrangler pages secret put STAFF_PASSCODE`). There is deliberately
+  // NO fallback: an unset passcode must lock the counter, never open it.
+  // For local `wrangler pages dev`, put it in vape-loyalty/.dev.vars.
+  const v = env.STAFF_PASSCODE;
+  return (typeof v === "string" && v.trim()) ? v.trim() : null;
 }
 
 export function json(obj, status) {
