@@ -1,0 +1,674 @@
+<title>Vape Loyalty Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* =================================================================
+   PAGE CHROME — the studio's voice. Light "counter surface" so the
+   dark phones read as objects sitting on a bench.
+   This page commits to one look on purpose: it is a device mockup,
+   and the phones must always render the product's real dark UI.
+   ================================================================= */
+:root{
+  --paper:#eef1ec;        /* warm off-white, slight green bias toward the mint */
+  --paper-2:#e4e8e1;
+  --ink:#1a1f1a;
+  --ink-dim:#5c6659;
+  --rule:#d2d8cd;
+  --mint:#128a5c;         /* darkened mint that holds on light ground */
+  --mint-soft:#dcefe5;
+  --amber:#8a5a12;
+  --amber-soft:#f6ecd8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:400 16px/1.6 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(120% 80% at 50% -10%, #f6f8f4 0%, var(--paper) 55%, var(--paper-2) 100%);
+  background-attachment:fixed;
+}
+.page{max-width:1080px; margin:0 auto; padding:40px 24px 72px}
+
+header{margin-bottom:34px; max-width:62ch}
+.eyebrow{
+  font:500 11.5px/1 "Instrument Sans",sans-serif; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--mint); margin-bottom:12px;
+}
+h1{
+  font:700 clamp(30px,5vw,44px)/1.08 "Bricolage Grotesque","Instrument Sans",sans-serif;
+  letter-spacing:-.025em; margin:0 0 12px; text-wrap:balance;
+}
+.lede{font-size:17px; color:var(--ink-dim); margin:0; text-wrap:pretty}
+.lede b{color:var(--ink); font-weight:600}
+
+/* ---- the stage: two live phones ---- */
+.stage{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px; align-items:start; margin-bottom:30px;
+}
+.device{display:flex; flex-direction:column; gap:11px; min-width:0}
+.device-label{display:flex; align-items:baseline; gap:9px; padding-left:3px}
+.device-label .who{
+  font:700 14px/1 "Bricolage Grotesque",sans-serif; letter-spacing:-.01em;
+}
+.device-label .what{font-size:12.5px; color:var(--ink-dim)}
+.phone{
+  background:#0e1116; border-radius:26px; padding:9px;
+  box-shadow:0 1px 2px rgba(26,31,26,.10), 0 14px 34px -12px rgba(26,31,26,.32);
+  border:1px solid #cdd4c8;
+}
+
+/* =================================================================
+   PHONE SCREENS — the product's own UI, reproduced faithfully.
+   Scoped under .screen so none of it touches the page chrome.
+   System font stack on purpose: that's what the real app renders.
+   ================================================================= */
+.screen{
+  --bg:#0e1116; --card:#161b22; --card2:#1c222b; --line:#252c37;
+  --s-ink:#e8edf4; --dim:#8a95a5; --accent:#3ddc97; --accent-ink:#04140d;
+  background:var(--bg); color:var(--s-ink); border-radius:18px;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:20px 17px 24px; position:relative; scroll-behavior:smooth;
+  min-height:430px; max-height:660px; overflow-y:auto; overscroll-behavior:contain;
+}
+.screen::-webkit-scrollbar{width:5px}
+.screen::-webkit-scrollbar-thumb{background:#2e3742; border-radius:3px}
+.screen h2{font:600 18px/1.25 inherit; margin:0 0 2px; letter-spacing:-.01em}
+.screen .sub{color:var(--dim); font-size:13px; margin:0 0 18px}
+.s-card{
+  background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--line); border-radius:15px; padding:17px; margin-bottom:13px;
+}
+.screen label{display:block; font-size:13px; margin:13px 0 6px; color:var(--s-ink)}
+.screen label:first-child{margin-top:0}
+.screen input[type=text],.screen input[type=password],.screen input[type=number]{
+  width:100%; padding:11px 12px; font-size:15px; border-radius:10px;
+  border:1px solid var(--line); background:#0b0e13; color:var(--s-ink); font-family:inherit;
+}
+.screen input:focus-visible{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
+.check{display:flex; gap:10px; align-items:flex-start; margin:14px 0; font-size:13px; line-height:1.45}
+.check input{margin-top:2px; width:17px; height:17px; flex:none; accent-color:var(--accent)}
+.check label{margin:0; font-size:13px}
+.screen button{
+  width:100%; padding:13px; font:600 15px/1 inherit; border:0; border-radius:11px;
+  background:var(--accent); color:var(--accent-ink); cursor:pointer; margin-top:14px;
+}
+.screen button:focus-visible{outline:2px solid #fff; outline-offset:2px}
+.screen button.ghost{background:transparent; color:var(--dim); border:1px solid var(--line); font-weight:500; margin-top:9px}
+.screen button.blue{background:#4c9aff; color:#04101f}
+
+.codebox{text-align:center; padding:4px 0 2px}
+.codelabel{color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.09em}
+.bigcode{
+  font:500 34px/1.15 "DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em; margin:7px 0 3px; color:var(--accent);
+}
+.codehint{color:var(--dim); font-size:12px}
+.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin:17px 0 5px}
+.stamp{
+  aspect-ratio:1; border-radius:11px; border:1.5px dashed var(--line);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; color:var(--dim); background:rgba(255,255,255,.015);
+  transition:transform .18s ease, background .18s ease;
+}
+.stamp.on{background:var(--accent); border:1.5px solid var(--accent); color:var(--accent-ink); font-weight:700}
+.stamp.pop{transform:scale(1.13)}
+.progress{color:var(--dim); font-size:12.5px; text-align:center; margin-top:10px}
+.ready{
+  background:var(--accent); color:var(--accent-ink); border-radius:13px;
+  padding:12px 14px; font-weight:600; margin-bottom:13px; text-align:center; font-size:14px;
+}
+.screen h3{font:600 11.5px/1 inherit; text-transform:uppercase; letter-spacing:.09em; color:var(--dim); margin:0 0 11px}
+.reward{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line)}
+.reward:last-child{border-bottom:0; padding-bottom:0}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
+.rname{font-size:14px}
+.rnote{color:var(--dim); font-size:12px; margin-top:1px}
+.msg{padding:11px 12px; border-radius:10px; font-size:13.5px; margin-top:13px; display:none; line-height:1.45}
+.msg.err{display:block; background:rgba(240,72,72,.12); color:#ff9b9b; border:1px solid rgba(240,72,72,.3)}
+.msg.ok{display:block; background:rgba(61,220,151,.12); color:var(--accent); border:1px solid rgba(61,220,151,.3)}
+.msg.warn{display:block; background:rgba(240,180,41,.12); color:#f0b429; border:1px solid rgba(240,180,41,.3)}
+.legal{color:var(--dim); font-size:11px; line-height:1.5; margin-top:20px; text-align:center}
+.legal b{color:#aab4c2}
+.who-b{text-align:center; padding:3px 0 2px}
+.who-b .n{font-size:19px; font-weight:600}
+.who-b .s{color:var(--dim); font-size:13px; margin-top:2px}
+.pips{display:flex; gap:5px; justify-content:center; flex-wrap:wrap; margin:14px 0 3px}
+.pip{width:19px;height:19px;border-radius:5px;border:1.5px dashed var(--line)}
+.pip.on{background:var(--accent); border:1.5px solid var(--accent)}
+.rewardpick{
+  display:block; width:100%; text-align:left; background:#0b0e13; color:var(--s-ink);
+  border:1px solid var(--line); border-radius:10px; padding:12px; margin-top:8px;
+  font:500 14px/1.35 inherit; cursor:pointer;
+}
+.rewardpick:hover{border-color:var(--accent)}
+.rowline{display:flex; gap:8px; align-items:center; margin-bottom:8px}
+.rowline input{flex:1; min-width:0}
+.rowline button{width:auto; margin:0; padding:10px 11px; background:transparent; border:1px solid var(--line); color:var(--dim); font-size:13px}
+.note{color:var(--dim); font-size:12px; line-height:1.5; margin-top:10px}
+.note b{color:#aab4c2}
+.hidden{display:none !important}
+
+/* ---- presenter bar ---- */
+.presenter{
+  border:1px solid var(--rule); border-radius:14px; background:rgba(255,255,255,.6);
+  padding:16px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  margin-bottom:34px;
+}
+.presenter .plabel{
+  font:500 11.5px/1 "Instrument Sans",sans-serif; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-dim); margin-right:4px;
+}
+.pbtn{
+  font:500 14px/1 "Instrument Sans",sans-serif; padding:10px 14px; border-radius:9px;
+  border:1px solid var(--rule); background:#fff; color:var(--ink); cursor:pointer;
+}
+.pbtn:hover{border-color:var(--mint); color:var(--mint)}
+.pbtn:focus-visible{outline:2px solid var(--mint); outline-offset:2px}
+.pbtn.warn{border-color:#e0cba0; background:var(--amber-soft); color:var(--amber)}
+.pnote{font-size:12.5px; color:var(--ink-dim); flex-basis:100%; margin:2px 0 0}
+
+/* ---- the three beats ---- */
+.beats-h{
+  font:700 13px/1 "Bricolage Grotesque",sans-serif; letter-spacing:.02em;
+  text-transform:uppercase; color:var(--ink-dim); margin:0 0 14px;
+}
+.beats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--rule);
+       border:1px solid var(--rule); border-radius:13px; overflow:hidden}
+.beat{background:var(--paper); padding:20px 18px; display:flex; flex-direction:column; gap:8px}
+.beat .num{
+  font:500 12px/1 "DM Mono",monospace; color:var(--mint);
+}
+.beat h4{font:700 16px/1.25 "Bricolage Grotesque",sans-serif; margin:0; letter-spacing:-.01em}
+.beat p{margin:0; font-size:14px; color:var(--ink-dim); line-height:1.55}
+.beat .say{
+  font-size:13.5px; color:var(--ink); border-left:2px solid var(--mint);
+  padding-left:11px; margin-top:2px; font-style:italic;
+}
+.beat.pivot{background:var(--mint-soft)}
+.beat.pivot .num{color:var(--mint)}
+
+footer{margin-top:34px; padding-top:20px; border-top:1px solid var(--rule);
+       font-size:13px; color:var(--ink-dim); max-width:70ch}
+footer b{color:var(--ink); font-weight:600}
+
+@media (max-width:820px){
+  .stage{grid-template-columns:1fr}
+  .beats{grid-template-columns:1fr}
+  .screen{height:auto; max-height:none; overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important; animation:none !important}
+}
+</style>
+
+<div class="page">
+
+<header>
+  <div class="eyebrow">Working demo · not a mockup</div>
+  <h1>A loyalty card a vape shop can legally run</h1>
+  <p class="lede">Both screens below are live. Stamp a card on the right and watch the
+  customer's card fill on the left. <b>Nothing here is a picture</b> — it's the real
+  interface, running the real rules.</p>
+</header>
+
+<div class="stage">
+
+  <!-- ================= CUSTOMER ================= -->
+  <div class="device">
+    <div class="device-label"><span class="who">Customer</span><span class="what">their own phone</span></div>
+    <div class="phone">
+      <div class="screen" id="custScreen">
+
+        <section id="joinView">
+          <h2 id="joinTitle">Vapour &amp; Co Rewards</h2>
+          <p class="sub">Collect a stamp each visit. No plastic card to lose.</p>
+          <div class="s-card">
+            <label for="cName">Your first name</label>
+            <input type="text" id="cName" maxlength="40" placeholder="e.g. Sam">
+            <div class="check">
+              <input type="checkbox" id="cAge">
+              <label for="cAge">I confirm I am <b>18 or over</b>.</label>
+            </div>
+            <div class="check">
+              <input type="checkbox" id="cOpt">
+              <label for="cOpt">Optional — text me when I've earned a reward. You can stop these any time.</label>
+            </div>
+            <button id="joinBtn">Create my card</button>
+            <div id="joinMsg" class="msg"></div>
+          </div>
+          <p class="legal"><b>Strictly 18+.</b> Proof of age required in store. Rewards are
+          non-nicotine items and services only, and hold no cash value.</p>
+        </section>
+
+        <section id="cardView" class="hidden">
+          <h2 id="cShopName">Vapour &amp; Co</h2>
+          <p class="sub" id="cGreeting">Your rewards card</p>
+          <div id="cReady" class="ready hidden"></div>
+          <div class="s-card">
+            <div class="codebox">
+              <div class="codelabel">Show this at the counter</div>
+              <div class="bigcode" id="cCode">------</div>
+              <div class="codehint">Staff will add your stamp</div>
+            </div>
+            <div class="grid" id="cGrid"></div>
+            <div class="progress" id="cProgress"></div>
+          </div>
+          <div class="s-card">
+            <h3>What you can claim</h3>
+            <div id="cRewards"></div>
+          </div>
+          <p class="legal"><b>Strictly 18+.</b> Rewards are non-nicotine items and services
+          only, hold no cash value, and can't be exchanged for products or money.</p>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STAFF ================= -->
+  <div class="device">
+    <div class="device-label"><span class="who">Staff</span><span class="what">the counter tablet</span></div>
+    <div class="phone">
+      <div class="screen" id="staffScreen">
+
+        <section id="lockView">
+          <h2>Staff — Rewards</h2>
+          <p class="sub">Enter the counter passcode to start.</p>
+          <div class="s-card">
+            <label for="sPass">Passcode</label>
+            <input type="password" id="sPass" value="counter-1234">
+            <button id="unlockBtn">Unlock</button>
+            <div id="lockMsg" class="msg"></div>
+          </div>
+          <p class="legal">Staff unlock once at the start of a shift.</p>
+        </section>
+
+        <section id="counterView" class="hidden">
+          <h2>Stamp a card</h2>
+          <p class="sub">Ask the customer for their 6-character code.</p>
+          <div class="s-card">
+            <label for="sCode">Customer's code</label>
+            <input type="text" id="sCode" maxlength="6" autocapitalize="characters"
+                   autocomplete="off" spellcheck="false" placeholder="ABC123"
+                   style="text-align:center; font-family:'DM Mono',monospace; letter-spacing:.14em; font-size:20px">
+            <button id="stampBtn">Add stamp</button>
+            <div id="counterMsg" class="msg"></div>
+          </div>
+          <div class="s-card hidden" id="whoCard">
+            <div class="who-b">
+              <div class="n" id="whoName">—</div>
+              <div class="s" id="whoStat">—</div>
+            </div>
+            <div class="pips" id="whoPips"></div>
+            <div id="redeemArea" class="hidden">
+              <h3 style="margin-top:16px">Reward ready — pick one</h3>
+              <div id="rewardBtns"></div>
+            </div>
+          </div>
+          <button id="ownerBtn" class="ghost">Owner settings</button>
+        </section>
+
+        <section id="ownerView" class="hidden">
+          <h2>Owner settings</h2>
+          <p class="sub">Changes show on customers' cards straight away.</p>
+          <div class="s-card">
+            <label for="oShop">Shop name</label>
+            <input type="text" id="oShop" maxlength="40" value="Vapour &amp; Co">
+            <label for="oPer">Stamps needed for a reward</label>
+            <input type="number" id="oPer" min="3" max="15" value="8">
+            <div class="note">Research points to <b>6–8</b> for a shop people visit weekly.
+            Above 10, most people give up and never redeem.</div>
+          </div>
+          <div class="s-card">
+            <h3>Rewards</h3>
+            <div id="oRewards"></div>
+            <button id="addRewardBtn" class="ghost">Add another reward</button>
+            <div class="note"><b>These can't be vapes, e-liquid or nicotine products.</b>
+            From 29 October 2026 giving away a nicotine product — or a coupon for one — to
+            promote it is a criminal offence. The system will refuse to save one.</div>
+          </div>
+          <button id="saveBtn" class="blue">Save settings</button>
+          <button id="backBtn" class="ghost">Back to counter</button>
+          <div id="ownerMsg" class="msg"></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="presenter">
+  <span class="plabel">Presenter</span>
+  <button class="pbtn" id="pReset">Reset demo</button>
+  <button class="pbtn" id="pFill">Fill the card</button>
+  <button class="pbtn warn" id="pIllegal">Try an illegal reward</button>
+  <p class="pnote">The anti-fraud cooldown is <b>8 seconds</b> here so you can show it refusing
+  a double-stamp. In the real shop it's 6 hours.</p>
+</div>
+
+<h3 class="beats-h">How to run it — three beats</h3>
+<div class="beats">
+  <div class="beat">
+    <div class="num">Beat 1</div>
+    <h4>Joining takes eight seconds</h4>
+    <p>Type a name — use <em>their</em> name — tick 18+, create the card. No email, no
+    password, no app store.</p>
+    <div class="say">"The 18+ tick isn't a nicety. From 29 October it won't make a card without it."</div>
+  </div>
+  <div class="beat">
+    <div class="num">Beat 2</div>
+    <h4>You stamp, they watch it fill</h4>
+    <p>Type their code, hit Add stamp. Both screens move together. Hit it twice quickly and
+    it refuses.</p>
+    <div class="say">"Nobody's mate gets stamped five times while you're serving someone else."</div>
+  </div>
+  <div class="beat pivot">
+    <div class="num">Beat 3</div>
+    <h4>The bit that wins it</h4>
+    <p>Open Owner settings and try to add <em>"Free 10ml e-liquid"</em>. It refuses, and tells
+    them why.</p>
+    <div class="say">"That's the mechanic every vape loyalty app still sells. This one won't let you break the law."</div>
+  </div>
+</div>
+
+<footer>
+  <b>This demo runs entirely in your browser</b> — nothing is stored, nothing is sent, and a
+  reload starts it clean. The real build is a Cloudflare Pages site with proper storage, a
+  secret staff URL and a real passcode. Legal dates here were researched from government
+  guidance and trade coverage; get the reward list checked by someone qualified before a
+  shop goes live on it.
+</footer>
+
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   A faithful in-browser stand-in for the real backend. Same rules,
+   same refusals, same wording — just held in a variable instead of
+   Cloudflare KV, so the page needs no server and no network.
+------------------------------------------------------------------- */
+
+var DEMO_COOLDOWN_MS = 8000;   // 6 hours in the real thing
+
+var BANNED = ["vape","vapes","e-liquid","eliquid","e liquid","juice","nicotine",
+  "nic ","pouch","pouches","disposable","puff","pod","cigarette","cigarettes",
+  "tobacco","shortfill","salt"];
+
+function looksNonCompliant(name){
+  var n = String(name||"").toLowerCase();
+  return BANNED.some(function(w){ return n.indexOf(w) !== -1; });
+}
+
+var settings, member, staffUnlocked;
+
+function freshSettings(){
+  return {
+    shopName:"Vapour & Co",
+    stampsPerReward:8,
+    rewards:[
+      {id:"r1", name:"Free coil fitting & device clean", note:"Service, not a product"},
+      {id:"r2", name:"£5 off any accessory (case, lanyard, charger)", note:"Non-nicotine goods"},
+      {id:"r3", name:"Hot drink from next door", note:"Non-nicotine goods"},
+      {id:"r4", name:"Priority device repair — skip the queue", note:"Service, not a product"}
+    ]
+  };
+}
+
+function reset(){
+  settings = freshSettings();
+  member = null;
+  staffUnlocked = false;
+  $("cName").value = ""; $("cAge").checked = false; $("cOpt").checked = false;
+  $("sPass").value = "counter-1234"; $("sCode").value = "";
+  $("oShop").value = settings.shopName; $("oPer").value = settings.stampsPerReward;
+  msg($("joinMsg"),""); msg($("lockMsg"),""); msg($("counterMsg"),""); msg($("ownerMsg"),"");
+  $("whoCard").classList.add("hidden");
+  showCust("joinView"); showStaff("lockView");
+  $("joinTitle").textContent = settings.shopName + " Rewards";
+}
+
+function $(id){ return document.getElementById(id); }
+function msg(el, text, kind){ el.textContent = text||""; el.className = "msg" + (text ? " "+kind : ""); }
+
+// Scroll a message into view INSIDE its phone pane. Without this the
+// refusal lands below the fold and the best moment of the demo is invisible.
+function reveal(el){
+  var pane = el.closest(".screen");
+  if (!pane) return;
+  var want = el.offsetTop + el.offsetHeight - pane.clientHeight + 24;
+  if (want > pane.scrollTop) pane.scrollTop = want;
+}
+function showCust(id){
+  ["joinView","cardView"].forEach(function(v){ $(v).classList.toggle("hidden", v!==id); });
+}
+function showStaff(id){
+  ["lockView","counterView","ownerView"].forEach(function(v){ $(v).classList.toggle("hidden", v!==id); });
+}
+
+// Codes skip 0/O/1/I — they get misread across a noisy counter.
+function newCode(){
+  var A = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", out = "";
+  for (var i=0;i<6;i++) out += A[Math.floor(Math.random()*A.length)];
+  return out;
+}
+
+function view(m){
+  var t = settings.stampsPerReward;
+  return { rewardsReady: Math.floor(m.stamps/t), toNext: t - (m.stamps % t), target: t };
+}
+
+// ---- customer card -------------------------------------------------
+function renderCustomer(popIndex){
+  if (!member) return;
+  var v = view(member);
+  $("cShopName").textContent = settings.shopName;
+  $("cGreeting").textContent = "Hi " + member.name + " — here's your card";
+  $("cCode").textContent = member.code;
+
+  var filled = member.stamps % v.target;
+  if (v.rewardsReady > 0 && filled === 0) filled = v.target;
+
+  var grid = $("cGrid"); grid.innerHTML = "";
+  for (var i=0;i<v.target;i++){
+    var d = document.createElement("div");
+    d.className = "stamp" + (i<filled ? " on" : "");
+    d.textContent = i<filled ? "✓" : (i+1);
+    if (popIndex === i){
+      d.classList.add("pop");
+      (function(el){ setTimeout(function(){ el.classList.remove("pop"); }, 190); })(d);
+    }
+    grid.appendChild(d);
+  }
+
+  if (v.rewardsReady > 0){
+    $("cReady").classList.remove("hidden");
+    $("cReady").textContent = v.rewardsReady > 1
+      ? v.rewardsReady + " rewards ready to claim"
+      : "Reward ready — claim it at the counter";
+    $("cProgress").textContent = "Card full. Ask staff to redeem it.";
+  } else {
+    $("cReady").classList.add("hidden");
+    $("cProgress").textContent = filled + " of " + v.target + " — " + v.toNext +
+      " more " + (v.toNext===1 ? "visit" : "visits") + " to a reward";
+  }
+
+  var list = $("cRewards"); list.innerHTML = "";
+  settings.rewards.forEach(function(r){
+    var row = document.createElement("div"); row.className = "reward";
+    var dot = document.createElement("div"); dot.className = "dot";
+    var body = document.createElement("div");
+    var n = document.createElement("div"); n.className = "rname"; n.textContent = r.name;
+    body.appendChild(n);
+    if (r.note){
+      var note = document.createElement("div"); note.className="rnote"; note.textContent = r.note;
+      body.appendChild(note);
+    }
+    row.appendChild(dot); row.appendChild(body); list.appendChild(row);
+  });
+}
+
+// ---- staff view of a member ----------------------------------------
+function renderWho(){
+  if (!member){ $("whoCard").classList.add("hidden"); return; }
+  var v = view(member);
+  $("whoCard").classList.remove("hidden");
+  $("whoName").textContent = member.name;
+  var filled = member.stamps % v.target;
+  if (v.rewardsReady > 0 && filled === 0) filled = v.target;
+  $("whoStat").textContent = v.rewardsReady > 0
+    ? v.rewardsReady + " reward" + (v.rewardsReady>1?"s":"") + " ready"
+    : filled + " of " + v.target + " stamps";
+
+  var pips = $("whoPips"); pips.innerHTML = "";
+  for (var i=0;i<v.target;i++){
+    var d = document.createElement("div");
+    d.className = "pip" + (i<filled ? " on" : "");
+    pips.appendChild(d);
+  }
+
+  if (v.rewardsReady > 0){
+    $("redeemArea").classList.remove("hidden");
+    var box = $("rewardBtns"); box.innerHTML = "";
+    settings.rewards.forEach(function(r){
+      var b = document.createElement("button");
+      b.className = "rewardpick"; b.type = "button"; b.textContent = r.name;
+      b.addEventListener("click", function(){ redeem(r); });
+      box.appendChild(b);
+    });
+  } else {
+    $("redeemArea").classList.add("hidden");
+  }
+}
+
+// ---- actions --------------------------------------------------------
+$("joinBtn").addEventListener("click", function(){
+  var out = $("joinMsg"); msg(out,"");
+  var name = $("cName").value.trim();
+  if (!name){ msg(out,"Please enter your first name.","err"); return; }
+  if (!$("cAge").checked){ msg(out,"You must confirm you're 18 or over to join.","err"); return; }
+  member = {
+    name:name, code:newCode(), stamps:0, lifetime:0,
+    marketingOptIn:$("cOpt").checked, lastStampAt:null
+  };
+  renderCustomer(); showCust("cardView");
+});
+
+$("unlockBtn").addEventListener("click", function(){
+  var out = $("lockMsg"); msg(out,"");
+  if ($("sPass").value.trim() !== "counter-1234"){
+    msg(out,"That staff passcode isn't right.","err"); return;
+  }
+  staffUnlocked = true; showStaff("counterView"); $("sCode").focus();
+});
+
+$("stampBtn").addEventListener("click", function(){
+  var out = $("counterMsg"); msg(out,"");
+  var code = $("sCode").value.trim().toUpperCase();
+  if (code.length !== 6){ msg(out,"Codes are 6 characters.","err"); return; }
+  if (!member || code !== member.code){
+    msg(out,"No card with that code.","err"); $("whoCard").classList.add("hidden"); return;
+  }
+  if (member.lastStampAt && Date.now() - member.lastStampAt < DEMO_COOLDOWN_MS){
+    msg(out, member.name + " was already stamped recently. Try again shortly.","warn");
+    renderWho(); reveal(out); return;
+  }
+  var before = member.stamps % settings.stampsPerReward;
+  member.stamps += 1; member.lifetime += 1; member.lastStampAt = Date.now();
+  var v = view(member);
+  renderCustomer(before);
+  renderWho();
+  msg(out, v.rewardsReady > 0
+    ? member.name + " has a reward ready!"
+    : "Stamped " + member.name + " — " + v.toNext + " to go.", "ok");
+  reveal(out);
+  $("sCode").value = "";
+});
+
+$("sCode").addEventListener("keydown", function(e){ if (e.key==="Enter") $("stampBtn").click(); });
+
+function redeem(r){
+  var v = view(member);
+  if (v.rewardsReady < 1) return;
+  member.stamps -= settings.stampsPerReward;
+  renderCustomer(); renderWho();
+  msg($("counterMsg"), "Gave " + member.name + ": " + r.name, "ok");
+}
+
+// ---- owner settings --------------------------------------------------
+function rewardRow(r){
+  var row = document.createElement("div"); row.className = "rowline";
+  var inp = document.createElement("input");
+  inp.type="text"; inp.value = r.name; inp.maxLength = 70;
+  inp.placeholder = "e.g. Free coil fitting";
+  var del = document.createElement("button");
+  del.type="button"; del.textContent="Remove";
+  del.addEventListener("click", function(){ row.remove(); });
+  row.appendChild(inp); row.appendChild(del);
+  return row;
+}
+function drawOwner(){
+  $("oShop").value = settings.shopName;
+  $("oPer").value = settings.stampsPerReward;
+  var box = $("oRewards"); box.innerHTML = "";
+  settings.rewards.forEach(function(r){ box.appendChild(rewardRow(r)); });
+}
+$("ownerBtn").addEventListener("click", function(){ msg($("ownerMsg"),""); drawOwner(); showStaff("ownerView"); });
+$("backBtn").addEventListener("click", function(){ showStaff("counterView"); });
+$("addRewardBtn").addEventListener("click", function(){
+  $("oRewards").appendChild(rewardRow({name:""}));
+});
+
+$("saveBtn").addEventListener("click", function(){
+  var out = $("ownerMsg"); msg(out,"");
+  var names = [];
+  Array.prototype.forEach.call($("oRewards").querySelectorAll("input"), function(inp){
+    var n = inp.value.trim(); if (n) names.push(n);
+  });
+  if (!names.length){ msg(out,"Add at least one reward.","err"); return; }
+
+  var rejected = names.filter(looksNonCompliant);
+  if (rejected.length){
+    msg(out, "A reward can't be a vape or nicotine product — that's a giveaway offence from " +
+      "29 Oct 2026. Rejected: " + rejected.join(", "), "err");
+    reveal(out);
+    return;
+  }
+
+  settings.shopName = $("oShop").value.trim() || "Vapour & Co";
+  var per = parseInt($("oPer").value,10);
+  settings.stampsPerReward = (per>=3 && per<=15) ? per : 8;
+  settings.rewards = names.map(function(n,i){ return {id:"r"+(i+1), name:n, note:""}; });
+
+  $("joinTitle").textContent = settings.shopName + " Rewards";
+  renderCustomer(); renderWho();
+  msg(out, "Saved. The customer's card updated straight away.", "ok");
+  reveal(out);
+});
+
+// ---- presenter controls ----------------------------------------------
+$("pReset").addEventListener("click", reset);
+
+$("pFill").addEventListener("click", function(){
+  if (!member){ msg($("counterMsg"),"Create a card on the left first.","err"); return; }
+  if (!staffUnlocked){ staffUnlocked = true; showStaff("counterView"); }
+  var t = settings.stampsPerReward;
+  member.stamps = t - 1; member.lastStampAt = null;
+  renderCustomer(); renderWho();
+  $("sCode").value = member.code;
+  msg($("counterMsg"), "One stamp to go — hit Add stamp.", "ok");
+});
+
+$("pIllegal").addEventListener("click", function(){
+  if (!staffUnlocked){ staffUnlocked = true; showStaff("counterView"); }
+  drawOwner();
+  var row = rewardRow({name:"Free 10ml e-liquid"});
+  $("oRewards").appendChild(row);
+  showStaff("ownerView");
+  msg($("ownerMsg"),"");
+  setTimeout(function(){ $("saveBtn").click(); }, 450);
+});
+
+reset();
+</script>
