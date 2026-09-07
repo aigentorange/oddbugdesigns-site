@@ -52,6 +52,11 @@
     letter-spacing:.14em; margin:8px 0 4px; color:var(--accent);
   }
   .codehint{color:var(--dim); font-size:13px}
+  /* The QR sits on white with its quiet zone intact — scanners need the
+     light ground, and a dark-on-dark code simply doesn't read. */
+  .qrwrap{display:flex; justify-content:center; margin:17px 0 11px}
+  .qrframe{background:#fff; padding:9px; border-radius:13px; line-height:0}
+  .qrframe svg{display:block; border-radius:5px}
 
   .ready{
     background:var(--accent); color:var(--accent-ink); border-radius:14px;
@@ -152,7 +157,8 @@
       <div class="codebox">
         <div class="codelabel">Show this at the counter</div>
         <div class="code" id="memberCode">------</div>
-        <div class="codehint">Staff will add your stamp</div>
+        <div class="qrwrap"><div class="qrframe" id="qrFrame"></div></div>
+        <div class="codehint">Staff can scan this, or type the code</div>
       </div>
       <div class="grid" id="stampGrid"></div>
       <div class="progress" id="progressText"></div>
@@ -174,6 +180,7 @@
 
 </div>
 
+<script src="qr.js"></script>
 <script>
 /* ------------------------------------------------------------------
    The whole customer app. Talks to /api/join, /api/member, /api/settings.
@@ -205,6 +212,16 @@ function render(){
   $("shopName").textContent = s.shopName;
   $("greeting").textContent = "Hi " + m.name + " — here's your card";
   $("memberCode").textContent = m.code;
+
+  // The number stays the source of truth — the QR is only a faster way to
+  // type it. If the encoder failed to load, the card still works.
+  var frame = $("qrFrame");
+  try {
+    frame.innerHTML = window.qrSvg ? window.qrSvg(m.code, 164) : "";
+    frame.style.display = window.qrSvg ? "" : "none";
+  } catch (e) {
+    frame.style.display = "none";
+  }
 
   // Stamp grid: one square per stamp needed, filled left to right.
   // We show progress within the CURRENT card, not lifetime.

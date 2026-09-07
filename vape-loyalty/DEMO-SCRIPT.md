@@ -26,13 +26,20 @@ million last year."*
 
 ## 2. "This is what they show you at the counter"
 
-Point at the big green code.
+Point at the big green code — and the QR under it.
 
 > No plastic card to lose, no keyring, no 'I've left it at home'.
 
 ## 3. "This is your side"
 
-On the staff screen: type the code, hit **Add stamp**.
+On the staff screen: hit **Scan their QR**, or just type the code. Either way,
+point at the code that comes up under *"Check this matches their screen"*.
+
+> Scanning fills it in, it doesn't stamp. You still see the number, they still
+> see the number. If the wrong card ever came up, you'd spot it before you
+> stamped it.
+
+Then hit **Add stamp**.
 
 Both screens update. Hit **Add stamp** again immediately —
 
@@ -74,6 +81,11 @@ they want stamps tied to spend rather than visits.
 Technically yes, and they've opted in. But flag the June 2027 advertising ban —
 it may cover exactly that, and it isn't settled yet. The card is built to work
 with no messaging at all for that reason.
+
+**"Does the scanner work on my iPad?"**
+Be straight about this one: scanning uses a browser feature Safari doesn't
+support yet, so on an iPad staff type the code. Works fine on Android and on
+Chrome. Adding iPad scanning is a small job, not a rebuild.
 
 **"What if someone loses their phone?"**
 They give you their name, you look them up. (Not built yet — staff search is a

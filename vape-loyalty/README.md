@@ -61,6 +61,7 @@ opens it) rather than push-based.
 vape-loyalty/
 ├─ public/
 │  ├─ index.html                 ← the customer's card (join + view)
+│  ├─ qr.js                      ← tiny QR encoder (no library, no CDN)
 │  ├─ manifest.json              ← lets them "Add to Home Screen"
 │  └─ staff-4m2xr7/
 │     └─ index.html              ← counter page: stamp, redeem, owner settings
@@ -99,14 +100,32 @@ knows their own code can only **see** their card, never add to it.
 There's also a **cooldown** (default 6 hours) so one card can't be stamped
 repeatedly in a single visit.
 
-### Why a typed code and not a QR
+### The code and the QR, together
 
-A 6-character code works on every phone, needs no camera permission, no
-scanning library, and still works when the customer's screen is cracked or
-their battery is dead — staff can just ask for the code. The alphabet excludes
-`0/O/1/I` because those get misread across a noisy counter.
+The customer's card shows a **6-character code with a QR underneath it**, and
+staff can either scan the QR or type the code. Both routes end in the same
+place, and **the number stays visible on both screens** — the customer's card
+shows it, and the staff page shows it back under *"Check this matches their
+screen"*. A scan never stamps on its own; it fills the code and looks the
+customer up, so a mis-scan is something staff can see rather than something
+that silently stamps the wrong card.
 
-QR is a sensible upgrade later; it isn't needed to prove the idea.
+The code alphabet excludes `0/O/1/I`, because those get misread when someone
+reads their code out across a noisy counter.
+
+**About the QR encoder.** `public/qr.js` is a small hand-written encoder rather
+than a library. Card codes are always 6 characters from a fixed alphabet, which
+fits a **version 1 symbol at error-correction level H** — fixing the version and
+level removes nearly all of a general encoder's complexity, and means the card
+works with no CDN and no network. It's verified module-for-module against the
+reference `qrcode` package and decoded back with `jsQR`.
+
+**Scanning support.** The scan button uses the browser's built-in
+`BarcodeDetector`, so there's no scanning library to ship. That API isn't
+everywhere — notably **not Safari/iOS at time of writing** — so the button
+hides itself when unsupported and typing the code stays the path that always
+works. The camera also needs HTTPS, which Pages gives you. If the shop is on
+an iPad and wants scanning, that needs a decoder library (jsQR) added.
 
 ---
 
@@ -160,8 +179,9 @@ From loyalty research, not guesswork:
 ## What this demo deliberately doesn't do
 
 - No POS/EPOS integration — stamps are per *visit*, added by hand.
+- No QR scanning on browsers without `BarcodeDetector` (see above) — those
+  staff type the code instead.
 - No push notifications or SMS (see the 2027 note above).
-- No QR scanning.
 - No customer self-service reward redemption — staff must hand it over.
 - Storage is KV, which is eventually consistent. Fine at one-shop scale;
   it is not a ledger and shouldn't be treated as one.
