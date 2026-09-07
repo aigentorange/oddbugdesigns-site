@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staff — Rewards</title>
+<meta name="theme-color" content="#0e1116">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --bg:#0e1116; --card:#161b22; --card2:#1c222b; --line:#252c37;
+    --ink:#e8edf4; --dim:#8a95a5; --accent:#3ddc97; --accent-ink:#04140d;
+    --blue:#4c9aff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:460px; margin:0 auto; padding:22px 20px 48px}
+  h1{font-size:19px; margin:0 0 2px}
+  .sub{color:var(--dim); font-size:14px; margin:0 0 20px}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card)); border:1px solid var(--line);
+        border-radius:16px; padding:20px; margin-bottom:14px}
+
+  label{display:block; font-size:14px; margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  input[type=text],input[type=password],input[type=number]{
+    width:100%; padding:13px 14px; font-size:16px; border-radius:11px;
+    border:1px solid var(--line); background:#0b0e13; color:var(--ink);
+  }
+  input:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
+  #code{font:700 26px/1.2 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.16em;
+        text-align:center; text-transform:uppercase}
+  button{width:100%; padding:15px; font-size:16px; font-weight:650; border:0; border-radius:12px;
+         background:var(--accent); color:var(--accent-ink); cursor:pointer; margin-top:16px}
+  button:disabled{opacity:.5; cursor:default}
+  button.big{padding:19px; font-size:18px}
+  .ghost{background:transparent; color:var(--dim); border:1px solid var(--line); font-weight:500; margin-top:10px}
+  .blue{background:var(--blue); color:#04101f}
+
+  .msg{padding:13px 14px; border-radius:11px; font-size:14.5px; margin-top:14px; display:none; line-height:1.45}
+  .msg.err{display:block; background:rgba(240,72,72,.12); color:#ff9b9b; border:1px solid rgba(240,72,72,.3)}
+  .msg.ok{display:block; background:rgba(61,220,151,.12); color:var(--accent); border:1px solid rgba(61,220,151,.3)}
+  .msg.warn{display:block; background:rgba(240,180,41,.12); color:#f0b429; border:1px solid rgba(240,180,41,.3)}
+
+  .who{text-align:center; padding:4px 0 2px}
+  .who .n{font-size:22px; font-weight:650}
+  .who .s{color:var(--dim); font-size:14px; margin-top:3px}
+  .pips{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:16px 0 4px}
+  .pip{width:22px;height:22px;border-radius:6px;border:1.5px dashed var(--line)}
+  .pip.on{background:var(--accent); border:1.5px solid var(--accent)}
+
+  .rewardpick{display:block; width:100%; text-align:left; background:#0b0e13; color:var(--ink);
+              border:1px solid var(--line); border-radius:11px; padding:14px; margin-top:9px;
+              font-size:15px; font-weight:500; cursor:pointer}
+  .rewardpick:hover{border-color:var(--accent)}
+
+  h2{font-size:12.5px; text-transform:uppercase; letter-spacing:.09em; color:var(--dim); margin:0 0 12px}
+  .rowline{display:flex; gap:9px; align-items:center; margin-bottom:9px}
+  .rowline input{flex:1}
+  .rowline button{width:auto; margin:0; padding:12px 14px; background:transparent;
+                  border:1px solid var(--line); color:var(--dim); font-size:14px}
+  .note{color:var(--dim); font-size:12.5px; line-height:1.55; margin-top:12px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ UNLOCK ============ -->
+  <section id="lockView">
+    <h1>Staff — Rewards</h1>
+    <p class="sub">Enter the counter passcode to start.</p>
+    <div class="card">
+      <label for="pass">Passcode</label>
+      <input type="password" id="pass" autocomplete="current-password" placeholder="••••••••">
+      <button id="unlockBtn">Unlock</button>
+      <div id="lockMsg" class="msg"></div>
+    </div>
+  </section>
+
+  <!-- ============ COUNTER ============ -->
+  <section id="counterView" class="hidden">
+    <h1>Stamp a card</h1>
+    <p class="sub">Ask the customer for their 6-character code.</p>
+
+    <div class="card">
+      <label for="code">Customer's code</label>
+      <input type="text" id="code" maxlength="6" autocapitalize="characters"
+             autocomplete="off" spellcheck="false" placeholder="ABC123">
+      <button id="stampBtn" class="big">Add stamp</button>
+      <button id="lookBtn" class="ghost">Just look it up</button>
+      <div id="counterMsg" class="msg"></div>
+    </div>
+
+    <!-- shown once we know who they are -->
+    <div class="card hidden" id="whoCard">
+      <div class="who">
+        <div class="n" id="whoName">—</div>
+        <div class="s" id="whoStat">—</div>
+      </div>
+      <div class="pips" id="whoPips"></div>
+      <div id="redeemArea" class="hidden">
+        <h2 style="margin-top:18px">Reward ready — pick one</h2>
+        <div id="rewardBtns"></div>
+      </div>
+    </div>
+
+    <button id="ownerBtn" class="ghost">Owner settings</button>
+    <button id="lockBtn" class="ghost">Lock</button>
+  </section>
+
+  <!-- ============ OWNER SETTINGS ============ -->
+  <section id="ownerView" class="hidden">
+    <h1>Owner settings</h1>
+    <p class="sub">Changes show on customers' cards straight away.</p>
+
+    <div class="card">
+      <label for="shopName">Shop name</label>
+      <input type="text" id="shopName" maxlength="40">
+
+      <label for="perReward">Stamps needed for a reward</label>
+      <input type="number" id="perReward" min="3" max="15">
+      <div class="note">
+        Research points to <strong>6–8</strong> for a shop people visit weekly.
+        Above 10, most people give up and never redeem.
+      </div>
+
+      <label for="cooldown">Hours between stamps (anti-fraud)</label>
+      <input type="number" id="cooldown" min="0" max="72">
+      <div class="note">Stops one customer being stamped repeatedly in a single visit.</div>
+    </div>
+
+    <div class="card">
+      <h2>Rewards</h2>
+      <div id="rewardEditor"></div>
+      <button id="addRewardBtn" class="ghost">Add another reward</button>
+      <div class="note">
+        <strong>These can't be vapes, e-liquid or nicotine products.</strong>
+        From 29 October 2026 giving away a nicotine product — or a coupon for one —
+        to promote it is a criminal offence. Use accessories, services, or
+        non-nicotine goods. The system will refuse to save anything that looks
+        like a nicotine giveaway.
+      </div>
+    </div>
+
+    <button id="saveBtn" class="blue">Save settings</button>
+    <button id="backBtn" class="ghost">Back to counter</button>
+    <div id="ownerMsg" class="msg"></div>
+  </section>
+
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   Staff app. The passcode is held in sessionStorage only — it clears
+   when the browser tab closes, so a shared counter tablet doesn't stay
+   unlocked forever.
+------------------------------------------------------------------- */
+
+var PASS_KEY = "vapeloyalty.staffpass";
+var pass = null;
+var settings = null;
+var current = null;   // the member currently on screen
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["lockView","counterView","ownerView"].forEach(function(v){
+    $(v).classList.toggle("hidden", v !== id);
+  });
+}
+function msg(el, text, kind){
+  el.textContent = text || "";
+  el.className = "msg" + (text ? " " + kind : "");
+}
+
+async function api(path, body){
+  var res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  return res.json();
+}
+
+// ---- unlock -------------------------------------------------------
+async function tryUnlock(candidate, out){
+  // We verify by attempting a settings save-free read then a cheap
+  // authenticated call. Simplest honest check: post settings with the
+  // current values and see if auth passes.
+  var s = await (await fetch("/api/settings", { cache:"no-store" })).json();
+  if (!s.ok){ msg(out, "Couldn't reach the shop.", "err"); return false; }
+  var check = await api("/api/settings", { passcode: candidate, settings: s.settings });
+  if (!check.ok){
+    msg(out, check.error || "That passcode isn't right.", "err");
+    return false;
+  }
+  pass = candidate;
+  settings = check.settings;
+  try { sessionStorage.setItem(PASS_KEY, candidate); } catch(e){}
+  return true;
+}
+
+$("unlockBtn").addEventListener("click", async function(){
+  var out = $("lockMsg"); msg(out,"","");
+  var v = $("pass").value.trim();
+  if (!v){ msg(out, "Enter the passcode.", "err"); return; }
+  this.disabled = true; this.textContent = "Checking…";
+  var ok = await tryUnlock(v, out);
+  this.disabled = false; this.textContent = "Unlock";
+  if (ok){ show("counterView"); $("code").focus(); }
+});
+$("pass").addEventListener("keydown", function(e){ if (e.key === "Enter") $("unlockBtn").click(); });
+
+$("lockBtn").addEventListener("click", function(){
+  try { sessionStorage.removeItem(PASS_KEY); } catch(e){}
+  pass = null; $("pass").value = ""; clearWho();
+  show("lockView");
+});
+
+// ---- counter ------------------------------------------------------
+function clearWho(){
+  current = null;
+  $("whoCard").classList.add("hidden");
+  $("redeemArea").classList.add("hidden");
+  msg($("counterMsg"), "", "");
+}
+
+function drawWho(m){
+  current = m;
+  $("whoCard").classList.remove("hidden");
+  $("whoName").textContent = m.name;
+
+  var target = m.stampsPerReward;
+  var filled = m.stamps % target;
+  if (m.rewardsReady > 0 && filled === 0) filled = target;
+
+  $("whoStat").textContent = m.rewardsReady > 0
+    ? m.rewardsReady + " reward" + (m.rewardsReady > 1 ? "s" : "") + " ready"
+    : filled + " of " + target + " stamps";
+
+  var pips = $("whoPips"); pips.innerHTML = "";
+  for (var i = 0; i < target; i++){
+    var d = document.createElement("div");
+    d.className = "pip" + (i < filled ? " on" : "");
+    pips.appendChild(d);
+  }
+
+  // Reward buttons only when there's actually one to give.
+  if (m.rewardsReady > 0){
+    $("redeemArea").classList.remove("hidden");
+    var box = $("rewardBtns"); box.innerHTML = "";
+    settings.rewards.forEach(function(r){
+      var b = document.createElement("button");
+      b.className = "rewardpick";
+      b.textContent = r.name;
+      b.addEventListener("click", function(){ doRedeem(r.id); });
+      box.appendChild(b);
+    });
+  } else {
+    $("redeemArea").classList.add("hidden");
+  }
+}
+
+function codeValue(){ return $("code").value.trim().toUpperCase(); }
+
+$("stampBtn").addEventListener("click", async function(){
+  var out = $("counterMsg"); msg(out,"","");
+  var code = codeValue();
+  if (code.length !== 6){ msg(out, "Codes are 6 characters.", "err"); return; }
+
+  this.disabled = true; this.textContent = "Stamping…";
+  try {
+    var data = await api("/api/stamp", { passcode: pass, code: code, action: "stamp" });
+    if (!data.ok){
+      msg(out, data.error || "Couldn't add a stamp.", data.member ? "warn" : "err");
+      if (data.member) drawWho(data.member);
+      return;
+    }
+    settings = data.settings;
+    drawWho(data.member);
+    msg(out, data.message, "ok");
+    $("code").value = "";
+  } catch (e){
+    msg(out, "Couldn't reach the shop. Try again.", "err");
+  } finally {
+    this.disabled = false; this.textContent = "Add stamp";
+  }
+});
+
+$("lookBtn").addEventListener("click", async function(){
+  var out = $("counterMsg"); msg(out,"","");
+  var code = codeValue();
+  if (code.length !== 6){ msg(out, "Codes are 6 characters.", "err"); return; }
+  try {
+    var res = await fetch("/api/member?code=" + encodeURIComponent(code), { cache:"no-store" });
+    var data = await res.json();
+    if (!data.ok){ msg(out, data.error || "No card with that code.", "err"); clearWho(); return; }
+    settings = data.settings;
+    drawWho(data.member);
+  } catch (e){
+    msg(out, "Couldn't reach the shop. Try again.", "err");
+  }
+});
+
+$("code").addEventListener("keydown", function(e){ if (e.key === "Enter") $("stampBtn").click(); });
+
+async function doRedeem(rewardId){
+  var out = $("counterMsg"); msg(out,"","");
+  if (!current) return;
+  var data = await api("/api/stamp", {
+    passcode: pass, code: current.code, action: "redeem", rewardId: rewardId
+  });
+  if (!data.ok){ msg(out, data.error || "Couldn't redeem.", "err"); return; }
+  settings = data.settings;
+  drawWho(data.member);
+  msg(out, data.message, "ok");
+}
+
+// ---- owner settings ------------------------------------------------
+function drawEditor(){
+  $("shopName").value = settings.shopName;
+  $("perReward").value = settings.stampsPerReward;
+  $("cooldown").value = settings.cooldownHours;
+
+  var box = $("rewardEditor"); box.innerHTML = "";
+  settings.rewards.forEach(function(r, i){ box.appendChild(rewardRow(r, i)); });
+}
+
+function rewardRow(r, i){
+  var row = document.createElement("div"); row.className = "rowline";
+  var inp = document.createElement("input");
+  inp.type = "text"; inp.value = r.name; inp.maxLength = 70;
+  inp.placeholder = "e.g. Free coil fitting";
+  inp.dataset.rid = r.id || ("r" + (i + 1));
+  var del = document.createElement("button");
+  del.textContent = "Remove";
+  del.addEventListener("click", function(){ row.remove(); });
+  row.appendChild(inp); row.appendChild(del);
+  return row;
+}
+
+$("addRewardBtn").addEventListener("click", function(){
+  var n = $("rewardEditor").children.length + 1;
+  $("rewardEditor").appendChild(rewardRow({ id: "r" + n, name: "" }, n));
+});
+
+$("ownerBtn").addEventListener("click", function(){ msg($("ownerMsg"),"",""); drawEditor(); show("ownerView"); });
+$("backBtn").addEventListener("click", function(){ show("counterView"); });
+
+$("saveBtn").addEventListener("click", async function(){
+  var out = $("ownerMsg"); msg(out,"","");
+  var rewards = [];
+  Array.prototype.forEach.call($("rewardEditor").querySelectorAll("input"), function(inp, i){
+    var name = inp.value.trim();
+    if (name) rewards.push({ id: inp.dataset.rid || ("r" + (i+1)), name: name, note: "" });
+  });
+  if (!rewards.length){ msg(out, "Add at least one reward.", "err"); return; }
+
+  this.disabled = true; this.textContent = "Saving…";
+  try {
+    var data = await api("/api/settings", {
+      passcode: pass,
+      settings: {
+        shopName: $("shopName").value.trim(),
+        stampsPerReward: $("perReward").value,
+        cooldownHours: $("cooldown").value,
+        rewards: rewards
+      }
+    });
+    if (!data.ok){ msg(out, data.error || "Couldn't save.", "err"); return; }
+    settings = data.settings;
+    drawEditor();
+    msg(out, "Saved. Customers will see this next time their card loads.", "ok");
+  } catch (e){
+    msg(out, "Couldn't reach the shop. Try again.", "err");
+  } finally {
+    this.disabled = false; this.textContent = "Save settings";
+  }
+});
+
+// ---- start ---------------------------------------------------------
+(async function start(){
+  var saved = null;
+  try { saved = sessionStorage.getItem(PASS_KEY); } catch(e){}
+  if (saved){
+    var ok = await tryUnlock(saved, $("lockMsg"));
+    if (ok){ show("counterView"); return; }
+    try { sessionStorage.removeItem(PASS_KEY); } catch(e){}
+  }
+  show("lockView");
+})();
+</script>
+</body>
+</html>

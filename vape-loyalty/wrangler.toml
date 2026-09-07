@@ -1,0 +1,25 @@
+# Cloudflare Pages + Functions config for the vape shop loyalty demo.
+# Run the whole thing locally with:   npx wrangler pages dev public
+#
+# You don't strictly need this file to deploy from the dashboard — but it
+# makes local testing work, and documents the KV binding the site expects.
+
+name = "vape-loyalty"
+pages_build_output_dir = "public"
+compatibility_date = "2024-11-01"
+
+# --- Storage (Cloudflare KV, free tier) ---------------------------------
+# Binding NAME must be exactly  LOYALTY  — that's what functions/api/*.js
+# looks for. For LOCAL testing wrangler makes a fake local KV, so the
+# placeholder id below is fine as-is. For the REAL deploy you bind a real
+# KV namespace in the Pages dashboard; the dashboard binding wins.
+[[kv_namespaces]]
+binding = "LOYALTY"
+id = "0000000000000000000000000000f00d"
+
+# --- Staff passcode -----------------------------------------------------
+# Falls back to "counter-1234" if you set nothing, so the demo runs with
+# zero setup. For a real shop set STAFF_PASSCODE as a Secret in the
+# Pages dashboard instead of putting it here.
+[vars]
+# STAFF_PASSCODE = "change-me"   # leave commented for local demo

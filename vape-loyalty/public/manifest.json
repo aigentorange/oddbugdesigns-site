@@ -1,0 +1,10 @@
+{
+  "name": "Rewards Card",
+  "short_name": "Rewards",
+  "description": "Your rewards card.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0e1116",
+  "theme_color": "#0e1116",
+  "orientation": "portrait"
+}
